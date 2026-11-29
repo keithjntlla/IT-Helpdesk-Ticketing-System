@@ -1,6 +1,5 @@
 <?php
 require '../auth.php';
-
 require '../db.php';
 
 $id = (int) ($_GET['id'] ?? 0); // Get the department ID from the URL and convert it to an integer
