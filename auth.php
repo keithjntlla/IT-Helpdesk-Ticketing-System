@@ -5,3 +5,4 @@ if (!isset($_SESSION['account_id'])) {
     header('Location: /helpdesk-practice/login.php');
     exit;
 }
+?>

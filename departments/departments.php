@@ -42,13 +42,9 @@ $departments = $stmt->fetchAll();
             <td><?= $department['id'] ?></td>
             <td><?= htmlspecialchars($department['name']) ?></td>
             <td>
-                <a href="view_department.php?id=<?= $department['id'] ?>">
-                    View
-                </a>
+                <a href="view_department.php?id=<?= $department['id'] ?>">View</a>
                 |
-                <a href="edit_department.php?id=<?= $department['id'] ?>">
-                    Edit
-                </a>
+                <a href="edit_department.php?id=<?= $department['id'] ?>">Edit</a>
                 |
                 <form method="post" action="delete_department.php"
                     onsubmit="return confirm('Delete this department?');">

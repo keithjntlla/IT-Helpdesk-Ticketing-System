@@ -10,19 +10,20 @@ $stmt = $pdo->prepare(
 );
 
 $stmt->execute(["%$search%"]);
-$categories = $stmt->fetchAll();
+$technicians = $stmt->fetchAll();
 
 ?>
 
 <h1>Technicians</h1>
 
-<form method="get">
-    <input name="search" placeholder= "Search Technician"
-        value="<?= htmlspecialchars($search)?>">
+<a href="add_technician.php">Add Technician</a>
 
+<br> <br>
+
+<form method="get">
+    <input name="search" placeholder= "Search Technician"value="<?= htmlspecialchars($search)?>">
     <button type="submit">Search</button>
     <a href = "technicians.php"> Clear </a>
-
 </form>
 
 <table border = "1">
@@ -34,12 +35,27 @@ $categories = $stmt->fetchAll();
         <th>Actions</th>
     </tr>
 
-    <?php foreach($categories as $category): ?>
+    <?php foreach($technicians as $technician): ?>
     <tr> 
-        <td><?=$category['id']?></td>
-        <td><?=htmlspecialchars($category['name'])?></td>
-        <td><?=htmlspecialchars($category['specialization'])?></td>
-        <td><?=$category['contact_no']?></td>
+        <td><?=$technician['id']?></td>
+        <td><?=htmlspecialchars($technician['name'])?></td>
+        <td><?=htmlspecialchars($technician['specialization'])?></td>
+        <td><?=htmlspecialchars($technician['contact_no'])?></td>
+        <td>
+            <a href="view_technician.php?id=<?= $technician['id'] ?>"> View </a>
+            <a href="edit_technician.php?id=<?= $technician['id'] ?>"> Edit </a>
+
+            <form method="post" action="delete_technician.php" style = "display: inline"
+                onsubmit="return confirm('Delete this technician?');">
+
+                <input type="hidden" name="id" value="<?= $technician['id'] ?>">
+                
+                <button type="submit"> Delete </button>
+            
+            </form>
+
+        </td>
+
     </tr>
     <?php endforeach; ?>
 </table>

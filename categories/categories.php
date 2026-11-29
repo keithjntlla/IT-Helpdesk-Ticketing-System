@@ -3,14 +3,6 @@
 require '../auth.php';
 require '../db.php';
 
-/*
-$stmt = $pdo->prepare(
-    'SELECT * FROM categories ORDER BY id DESC'
-);
-$stmt->execute();
-$categories = $stmt->fetchAll();
-*/
-
 $search = trim($_GET['search'] ?? '');
 
 $stmt = $pdo->prepare(
@@ -54,7 +46,7 @@ $categories = $stmt->fetchAll();
         <td>
             <a href="view_category.php?id=<?=$category['id'] ?>">View</a>
             <a href="edit_category.php?id=<?=$category['id'] ?>">Edit</a>
-            <form method = "post" action="delete_category.php"
+            <form method = "post" action="delete_category.php" style = "display: inline"
                 onsubmit="return confirm('Are you sure you want to delete this Category?');">
 
                 <input type = "hidden" name="id"
