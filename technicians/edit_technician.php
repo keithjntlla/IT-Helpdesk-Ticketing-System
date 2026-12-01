@@ -30,9 +30,9 @@ if($_SERVER["REQUEST_METHOD"] === "POST")
     {
         $message = 'All fields are required.';
     }
-    elseif (!ctype_digit($contact_no) || strlen($contact_no) > 11) 
+    elseif (!ctype_digit($contact_no) || strlen($contact_no) !== 11) 
     {
-        $message = 'Contact number must contain 11 numerical digits only.';
+        $message = 'Contact number must contain exactly 11 digits.';
     }
     else
     {
